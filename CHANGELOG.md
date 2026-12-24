@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- A new icon: a cream ship's wheel on terracotta
+
 ## 1.0.1
 
 The first release.
