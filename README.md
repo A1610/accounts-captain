@@ -9,7 +9,7 @@ Unofficial. Not affiliated with, endorsed by or supported by Anthropic. For Wind
 ## What it does
 
 - **Switch in one click.** Each VS Code window has its own account. New chats and its terminals use it, and open chats stay on the account they started with.
-- **Outside VS Code too.** Let new cmd and PowerShell windows follow the switch, or type `captain` there to pick an account.
+- **Outside VS Code too.** In cmd, PowerShell or WSL, type the name of an account, such as `demo1`, and Claude opens with it. Or type `captain` and choose with the arrow keys.
 - **An account for a folder.** Pin an account, and that folder always opens with it.
 - **Usage in a ring.** The status bar and the sidebar show how much of your 5-hour limit is used, and when it resets. The weekly limit is next to it.
 - **Live status.** See when Claude is working, needs your answer, or is done. A soft sound calls you when Claude has waited for a few seconds.
@@ -59,18 +59,21 @@ Rest the pointer on the ring to see both limits, and to switch without opening t
 
 ### In any terminal
 
-Turn on **Terminals outside VS Code** in the settings. New cmd and PowerShell windows then use the account you last switched to, also when you type `claude`. With `captain` you choose on the spot.
+Turn on **Terminals outside VS Code** in the settings. Then just type the name of an account in cmd, PowerShell, WSL or Git Bash. It switches to that account and opens Claude. Or type `captain`, choose with the arrow keys and press Enter.
 
-![captain list in a terminal](docs/images/terminal.png)
+A switch in VS Code counts for new cmd and PowerShell windows too, also when you type `claude`.
+
+![Choosing an account with the arrow keys](docs/images/terminal.png)
 
 | Type | To |
 |---|---|
-| `captain` | Open Claude with the account you last switched to |
+| `demo1` | Switch to the account Demo 1 and open Claude |
+| `demo2` | Switch to the account Demo 2 and open Claude |
+| `captain` | Choose an account with the arrow keys |
+| `captain list` | See your accounts, their usage and what to type |
 | `captain 2` | Open Claude with account 2, only this time |
-| `captain use 2` | Use account 2 in all new terminals |
-| `captain list` | See your accounts and their usage |
 
-Words for Claude can follow, as in `captain 2 -c`. A pinned folder keeps its own account here too.
+Words for Claude can follow, as in `demo2 -c`. When you rename an account, its command changes with it. A name that another program already uses is left alone. Use its number then.
 
 ### Simple pages
 
@@ -102,7 +105,7 @@ Use it only with accounts that belong to you. Anthropic does not allow sharing a
 |---|---|
 | A folder for each account you add | `.claude-accounts` in your home folder |
 | Live status, if you turn it on | A few hooks in each account's Claude Code `settings.json`. Your own settings stay, and a copy is kept next to the file |
-| Terminals outside VS Code, if you turn it on | A small command, `captain.cmd`, in a folder of yours that Windows already searches, and the variable `CLAUDE_CONFIG_DIR` of your Windows user |
+| Terminals outside VS Code, if you turn it on | Small commands (`captain` and one for each account) in a folder of yours that Windows already searches, and the variable `CLAUDE_CONFIG_DIR` of your Windows user |
 | Your normal Claude account | Stays in `.claude`, where it always was |
 
 ## Settings
@@ -111,18 +114,18 @@ Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar
 
 ## Good to know
 
-- **For Windows only, for now.** It was tested on Windows 11, with VS Code 1.94 and 1.151 and Claude Code 2.1.354. Remote windows, WSL and containers have not been tested.
+- **For Windows only, for now.** It was tested on Windows 11, with VS Code 1.94 and 1.151 and Claude Code 2.1.354. VS Code windows that are connected to WSL, to another computer or to a container have not been tested.
 - Live status needs Claude Code 2.1.335 or newer.
 - Each account has its own chats and its own Claude Code settings, so a chat cannot move to another account.
-- A terminal that is already open keeps its account. Open a new one after a switch, or type `captain`.
-- WSL has its own Claude Code with its own login, so switching does not reach it.
+- A terminal that is already open keeps its account. Open a new one after a switch, or type the name of the account.
+- **In WSL,** Claude Code has to be installed in that Linux once. You do not sign in again: it uses the same accounts and logins as Windows. It was tested with Kali Linux. It needs the search path of Windows inside WSL, which is there unless you turned it off.
 - Accounts without plan limits, for example with API billing, show no number.
 - If you answer Claude late and the command then runs for a long time, "Claude needs you" can stay until the command ends.
 - Switching a single window relies on how Claude Code works today. An update of Claude Code could change that.
 
 ## Remove it
 
-Uninstall the extension. Its hooks are then taken out of Claude Code's settings, and the `captain` command is removed. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
+Uninstall the extension. Its hooks are then taken out of Claude Code's settings, and the commands for terminals are removed. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
 
 ## Help
 

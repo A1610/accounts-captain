@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Type the name of an account in a terminal, for example `demo1`. It switches to that account and opens Claude
+- Type `captain` and choose an account with the arrow keys
+- Both also work in WSL and Git Bash. In WSL, Claude Code uses the logins of Windows, so you do not sign in again
+- A switch in a terminal shows in the settings of the sidebar straight away, and chats in WSL can show their status
+
 ## 1.1.0
 
 - Terminals outside VS Code: new cmd and PowerShell windows can follow the switch. Turn it on in the settings
