@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Terminals outside VS Code: new cmd and PowerShell windows can follow the switch. Turn it on in the settings
+- The `captain` command: open Claude with any account, and see all accounts and their usage in a terminal
+
 ## 1.0.2
 
 - A new icon: a cream ship's wheel on terracotta

@@ -8,7 +8,8 @@ Unofficial. Not affiliated with, endorsed by or supported by Anthropic. For Wind
 
 ## What it does
 
-- **Switch in one click.** Each VS Code window has its own account. New chats and terminals use it, and open chats stay on the account they started with.
+- **Switch in one click.** Each VS Code window has its own account. New chats and its terminals use it, and open chats stay on the account they started with.
+- **Outside VS Code too.** Let new cmd and PowerShell windows follow the switch, or type `captain` there to pick an account.
 - **An account for a folder.** Pin an account, and that folder always opens with it.
 - **Usage in a ring.** The status bar and the sidebar show how much of your 5-hour limit is used, and when it resets. The weekly limit is next to it.
 - **Live status.** See when Claude is working, needs your answer, or is done. A soft sound calls you when Claude has waited for a few seconds.
@@ -56,6 +57,21 @@ Rest the pointer on the ring to see both limits, and to switch without opening t
 | Amber | 50% to 79% |
 | Red | 80% or more |
 
+### In any terminal
+
+Turn on **Terminals outside VS Code** in the settings. New cmd and PowerShell windows then use the account you last switched to, also when you type `claude`. With `captain` you choose on the spot.
+
+![captain list in a terminal](docs/images/terminal.png)
+
+| Type | To |
+|---|---|
+| `captain` | Open Claude with the account you last switched to |
+| `captain 2` | Open Claude with account 2, only this time |
+| `captain use 2` | Use account 2 in all new terminals |
+| `captain list` | See your accounts and their usage |
+
+Words for Claude can follow, as in `captain 2 -c`. A pinned folder keeps its own account here too.
+
 ### Simple pages
 
 Add an account, choose your settings, look back at what happened, or hide all names while you share your screen.
@@ -86,24 +102,27 @@ Use it only with accounts that belong to you. Anthropic does not allow sharing a
 |---|---|
 | A folder for each account you add | `.claude-accounts` in your home folder |
 | Live status, if you turn it on | A few hooks in each account's Claude Code `settings.json`. Your own settings stay, and a copy is kept next to the file |
+| Terminals outside VS Code, if you turn it on | A small command, `captain.cmd`, in a folder of yours that Windows already searches, and the variable `CLAUDE_CONFIG_DIR` of your Windows user |
 | Your normal Claude account | Stays in `.claude`, where it always was |
 
 ## Settings
 
-Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar, and hiding names. They are behind the sliders at the top of the sidebar.
+Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar, hiding names, live status, and terminals outside VS Code. They are behind the sliders at the top of the sidebar.
 
 ## Good to know
 
 - **For Windows only, for now.** It was tested on Windows 11, with VS Code 1.94 and 1.151 and Claude Code 2.1.354. Remote windows, WSL and containers have not been tested.
 - Live status needs Claude Code 2.1.335 or newer.
 - Each account has its own chats and its own Claude Code settings, so a chat cannot move to another account.
+- A terminal that is already open keeps its account. Open a new one after a switch, or type `captain`.
+- WSL has its own Claude Code with its own login, so switching does not reach it.
 - Accounts without plan limits, for example with API billing, show no number.
 - If you answer Claude late and the command then runs for a long time, "Claude needs you" can stay until the command ends.
 - Switching a single window relies on how Claude Code works today. An update of Claude Code could change that.
 
 ## Remove it
 
-Uninstall the extension. Its hooks are then taken out of Claude Code's settings. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
+Uninstall the extension. Its hooks are then taken out of Claude Code's settings, and the `captain` command is removed. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
 
 ## Help
 
