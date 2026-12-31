@@ -8,7 +8,8 @@ Unofficial. Not affiliated with, endorsed by or supported by Anthropic. For Wind
 
 ## What it does
 
-- **Switch in one click.** Each VS Code window has its own account. New chats and its terminals use it, and open chats stay on the account they started with.
+- **Switch in one click.** Each VS Code window has its own account. New chats and its terminals use it.
+- **Your chats stay.** All accounts show the same chats. Switch, and your open chats stay where they are and continue with the new account a few seconds later.
 - **Outside VS Code too.** In cmd, PowerShell or WSL, type the name of an account, such as `demo1`, and Claude opens with it. Or type `captain` and choose with the arrow keys.
 - **An account for a folder.** Pin an account, and that folder always opens with it.
 - **Usage in a ring.** The status bar and the sidebar show how much of your 5-hour limit is used, and when it resets. The weekly limit is next to it.
@@ -31,7 +32,9 @@ Live status is off until you press **Turn on**. Claude Captain shows you what it
 
 ### Switch in one click
 
-New chats in this window use the other account. Open chats stay where they are.
+Your chats stay where they are and continue with the other account, also after a restart of VS Code. If Claude is still working, they follow when it is done.
+
+When you continue a chat with another account, that account gets the whole chat. If work and private chats must not mix, turn on **Separate Chats** in the settings of VS Code. Each account then shows only its own chats.
 
 ![After switching to the account Studio](docs/images/switch.png)
 
@@ -106,17 +109,21 @@ Use it only with accounts that belong to you. Anthropic does not allow sharing a
 | A folder for each account you add | `.claude-accounts` in your home folder |
 | Live status, if you turn it on | A few hooks in each account's Claude Code `settings.json`. Your own settings stay, and a copy is kept next to the file |
 | Terminals outside VS Code, if you turn it on | Small commands (`captain` and one for each account) in a folder of yours that Windows already searches, and the variable `CLAUDE_CONFIG_DIR` of your Windows user |
+| The same chats for all accounts, unless you turn on Separate Chats | The folders `projects` and `file-history` of your other accounts become links to those in `.claude`. Their own folders are kept next to them, with the ending `.before-captain`, and come back when you turn on Separate Chats |
 | Your normal Claude account | Stays in `.claude`, where it always was |
 
 ## Settings
 
-Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar, hiding names, live status, and terminals outside VS Code. They are behind the sliders at the top of the sidebar.
+Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar, hiding names, live status, and terminals outside VS Code. They are behind the sliders at the top of the sidebar. Separate Chats is only in the settings of VS Code: search for `claudeCaptain.separateChats`.
 
 ## Good to know
 
-- **For Windows only, for now.** It was tested on Windows 11, with VS Code 1.94 and 1.151 and Claude Code 2.1.354. VS Code windows that are connected to WSL, to another computer or to a container have not been tested.
+- **For Windows only, for now.** It was tested on Windows 11, with VS Code 1.94 and 1.151 and Claude Code 2.1.358. VS Code windows that are connected to WSL, to another computer or to a container have not been tested.
 - Live status needs Claude Code 2.1.335 or newer.
-- Each account has its own chats and its own Claude Code settings, so a chat cannot move to another account.
+- Each account has its own Claude Code settings, also when the chats are shared.
+- To move your open chats, the extensions of that window start again. It takes a few seconds. Files, terminals and text that you have not sent stay. While you debug, it waits until you press **Move Open Chats**. Without live status it cannot see that Claude is working, so it also waits for you if a chat has just changed.
+- When you turn on Separate Chats, chats from the time in between stay with your first account. If two accounts had notes from Claude on the same project, those of the first account count while the chats are shared.
+- An account whose settings remove old chats sooner than your first account keeps its own chats, so that it cannot remove yours.
 - A terminal that is already open keeps its account. Open a new one after a switch, or type the name of the account.
 - **In WSL,** Claude Code has to be installed in that Linux once. You do not sign in again: it uses the same accounts and logins as Windows. It was tested with Kali Linux. It needs the search path of Windows inside WSL, which is there unless you turned it off.
 - Accounts without plan limits, for example with API billing, show no number.
@@ -125,7 +132,7 @@ Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar
 
 ## Remove it
 
-Uninstall the extension. Its hooks are then taken out of Claude Code's settings, and the commands for terminals are removed. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
+Uninstall the extension. Its hooks are then taken out of Claude Code's settings, the commands for terminals are removed, and each account gets its own chat folder back. Your accounts and chats stay on your computer, in `.claude-accounts`. Delete that folder if you no longer need them.
 
 ## Help
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Your chats stay when you switch. All accounts show the same chats, and open chats continue with the new account within seconds, also after a restart of VS Code
+- When you continue a chat with another account, that account gets the whole chat. If chats must not mix, turn on `claudeCaptain.separateChats` in the settings of VS Code. Each account then has its own chats, as before
+- Two terminals that start in the same second no longer mix up their accounts
+
 ## 1.3.0
 
 - Type the name of an account in a terminal, for example `demo1`. It switches to that account and opens Claude
