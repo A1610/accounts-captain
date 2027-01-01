@@ -9,7 +9,7 @@ Unofficial. Not affiliated with, endorsed by or supported by Anthropic. For Wind
 ## What it does
 
 - **Switch in one click.** Each VS Code window has its own account. New chats and its terminals use it.
-- **Your chats stay.** All accounts show the same chats. Switch, and your open chats stay where they are and continue with the new account a few seconds later.
+- **Your chats stay.** All accounts show the same chats. Switch, and your open chats are still there, where they were. If Claude Code ties a chat to another login, it offers to continue it in a copy.
 - **Outside VS Code too.** In cmd, PowerShell or WSL, type the name of an account, such as `demo1`, and Claude opens with it. Or type `captain` and choose with the arrow keys.
 - **An account for a folder.** Pin an account, and that folder always opens with it.
 - **Usage in a ring.** The status bar and the sidebar show how much of your 5-hour limit is used, and when it resets. The weekly limit is next to it.
@@ -32,9 +32,11 @@ Live status is off until you press **Turn on**. Claude Captain shows you what it
 
 ### Switch in one click
 
-Your chats stay where they are and continue with the other account, also after a restart of VS Code. If Claude is still working, they follow when it is done.
+Your chats stay where they are, also after a restart of VS Code. If Claude is still working, they follow when it is done.
 
-When you continue a chat with another account, that account gets the whole chat. If work and private chats must not mix, turn on **Separate Chats** in the settings of VS Code. Each account then shows only its own chats.
+Claude Code decides whether a chat can go on with another login. When it says that a chat belongs to another sign-in, press **Continue in a copy** in that chat: the copy has all earlier messages and goes on with the account in use. Or switch back to the first account. Claude Captain shows the same, and does not get around it.
+
+When you continue a chat with another account, that account gets the whole chat, and the admins of its organization may be able to read it. If work and private chats must not mix, turn on **Separate Chats** in the settings of VS Code. Each account then shows only its own chats.
 
 ![After switching to the account Studio](docs/images/switch.png)
 
@@ -122,10 +124,10 @@ Theme, sound, the level for warnings (70, 80 or 90%), the name in the status bar
 - Live status needs Claude Code 2.1.335 or newer.
 - Each account has its own Claude Code settings, also when the chats are shared.
 - To move your open chats, the extensions of that window start again. It takes a few seconds. Files, terminals and text that you have not sent stay. While you debug, it waits until you press **Move Open Chats**. Without live status it cannot see that Claude is working, so it also waits for you if a chat has just changed.
-- When you turn on Separate Chats, chats from the time in between stay with your first account. If two accounts had notes from Claude on the same project, those of the first account count while the chats are shared.
-- An account whose settings remove old chats sooner than your first account keeps its own chats, so that it cannot remove yours.
+- When you turn on Separate Chats, each account gets its own chats back, and your first account no longer shows them. Chats from the time in between stay with your first account. If two accounts had notes from Claude on the same project, those of the first account count while the chats are shared.
+- An account whose settings keep old chats for a shorter or longer time than your first account (`cleanupPeriodDays`) stays separate, so that no chat is removed too soon.
 - A terminal that is already open keeps its account. Open a new one after a switch, or type the name of the account.
-- **In WSL,** Claude Code has to be installed in that Linux once. You do not sign in again: it uses the same accounts and logins as Windows. It was tested with Kali Linux. It needs the search path of Windows inside WSL, which is there unless you turned it off.
+- **In WSL,** Claude Code has to be installed in that Linux once. You do not sign in again: it uses the same accounts and logins as Windows. It was tested with Kali Linux, also going on with one chat with two accounts. It needs the search path of Windows inside WSL, which is there unless you turned it off.
 - Accounts without plan limits, for example with API billing, show no number.
 - If you answer Claude late and the command then runs for a long time, "Claude needs you" can stay until the command ends.
 - Switching a single window relies on how Claude Code works today. An update of Claude Code could change that.

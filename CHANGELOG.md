@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.1
+
+- Corrected: Claude Code can refuse to go on with a chat that was started with another login. Claude Captain now says so, and points to **Continue in a copy** in the chat
+- Switching to another account and back while Claude is working: a chat that was opened in between no longer stays with the other account, and its account page no longer shows the other email
+- A chat that stopped no longer hides that Claude is working in another one, and is forgotten after half an hour
+- When Claude goes on by itself after a reply, the ring shows it
+- Separate Chats: the first account no longer shows the chats that came from other accounts
+- Accounts that keep old chats for a different time than the first one stay separate, so that no chat is removed too soon
+- Live status: all windows know at once when it is turned on or off, and one account that cannot be connected no longer stops the others
+- A sign-in that worked is kept, also when Claude Code does not answer right after it
+- The alert for a limit never names the reset time of another limit
+- Hidden names stay hidden in the sign-in terminal and in the question about terminals
+- The copy of your Claude Code settings is always the one without our changes
+- With chats in the side bar, a switch restarts the extensions only when a chat is open
+- Folders with their own account are remembered when terminals outside VS Code are turned off and on
+
 ## 1.4.0
 
 - Your chats stay when you switch. All accounts show the same chats, and open chats continue with the new account within seconds, also after a restart of VS Code
